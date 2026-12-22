@@ -73,6 +73,9 @@ jobs:
 
   macos-build:
     name: Build for macOS 🍏
+    # Paused: the GitHub macOS runners did not pick up jobs (capacity), which
+    # blocked releases. Set back to true to build the macOS package again.
+    if: false
     runs-on: macos-26
     needs: check-event
     defaults:
