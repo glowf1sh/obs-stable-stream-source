@@ -4,7 +4,7 @@ An OBS Studio source for network streams (SRT, RTMP, RIST, UDP, HLS and anything
 
 *Deutsche Kurzfassung weiter unten.*
 
-> **Status:** stable release 0.1.19, tested on OBS Studio 31.0.4 (Windows). [Download 0.1.19](https://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.19)
+> **Status:** stable release 0.1.20 for **OBS Studio 31.x**, built against OBS 31.0.4. [Download 0.1.20](https://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.20)
 >
 > **This branch is the OBS Studio 31 line (plugin 0.1.x, built against OBS 31.0.4).** For OBS Studio 32.2 and newer use plugin 0.2.x from the [main branch](https://github.com/glowf1sh/obs-stable-stream-source#compatibility).
 
@@ -54,7 +54,13 @@ If your sender itself delivers audio and video with an offset (some cameras do),
 
 ## Compatibility
 
-- OBS Studio 31.x (built against 31.0.4) on Windows (x64), macOS and Linux.
+| Plugin version | OBS Studio | Built against | Download |
+| --- | --- | --- | --- |
+| **0.1.x** (this branch `release/obs-31`) | **31.x** | OBS 31.0.4 | [0.1.20](https://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.20) |
+| **0.2.x** (branch [`main`](https://github.com/glowf1sh/obs-stable-stream-source/tree/main)) | **32.2 and newer 32.x** | OBS 32.2.2 | [0.2.0](https://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.2.0) |
+
+- 0.1.20 for OBS Studio 31.x: Windows (x64) and Linux (Ubuntu 24.04). The macOS build is paused, so there is no macOS package in 0.1.20 (macOS users stay on 0.1.19).
+- 0.1.20 fixes the Linux package: it is now built against the official OBS 31.0.4 package, so the source registers correctly in OBS 31 (0.1.19 on Linux could log *"Tried to register obs_source_info with size 424 (408)"*).
 - Uses the FFmpeg libraries shipped with OBS, no extra installation needed.
 - Works with any sender: smartphones, action cameras, hardware encoders and bonding solutions, as long as FFmpeg can open the stream.
 
