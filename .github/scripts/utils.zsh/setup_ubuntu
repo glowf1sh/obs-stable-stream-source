@@ -35,7 +35,6 @@ if (( ! (${skips[(Ie)all]} + ${skips[(Ie)deps]}) )) {
     sudo apt-get install ${apt_args} gcc-${${target##*-}//_/-}-linux-gnu g++-${${target##*-}//_/-}-linux-gnu
   }
 
-  sudo add-apt-repository --yes ppa:obsproject/obs-studio
   sudo apt update
 
   sudo apt-get install ${apt_args} \
@@ -48,7 +47,28 @@ if (( ! (${skips[(Ie)all]} + ${skips[(Ie)deps]}) )) {
     libswscale-dev \
     libavutil-dev \
     pkg-config \
-    obs-studio
+    curl \
+    jq
+
+  # Build against the exact OBS Studio version in buildspec.json: the official
+  # Ubuntu 24.04 package from the OBS release (libobs, headers and CMake
+  # package). The PPA only offers its newest version, and OBS refuses plugins
+  # built against a newer libobs than its own.
+  local obs_version
+  local obs_hash
+  read -r obs_version obs_hash <<< \
+    "$(jq -r '.dependencies["obs-studio"] | [.version, .hashes["ubuntu-x86_64"]] | join(" ")' ${project_root}/buildspec.json)"
+  local obs_deb="OBS-Studio-${obs_version}-Ubuntu-24.04-x86_64.deb"
+  local obs_deb_path="${RUNNER_TEMP:-/tmp}/${obs_deb}"
+
+  log_info "Installing OBS Studio ${obs_version} (${obs_deb})..."
+  curl --fail --location --silent --show-error --retry 3 -o ${obs_deb_path} \
+    "https://github.com/obsproject/obs-studio/releases/download/${obs_version}/${obs_deb}"
+  if ! print "${obs_hash}  ${obs_deb_path}" | sha256sum --check --strict; then
+    log_error "Checksum mismatch for ${obs_deb}"
+    return 2
+  fi
+  sudo apt-get install ${apt_args} ${obs_deb_path}
 
   local -a _qt_packages=()
 

@@ -6,7 +6,8 @@
             "label": "OBS sources",
             "hashes": {
                 "macos": "f0b53f0acd05ac0dc3044bd3700740f9d2b7a13504d55c0107468e84a860742b",
-                "windows-x64": "8e29030aa9ab75878b46ac3cb1045ad0e3cc3eb92c425a8b22b9b1d7b629dded"
+                "windows-x64": "8e29030aa9ab75878b46ac3cb1045ad0e3cc3eb92c425a8b22b9b1d7b629dded",
+                "ubuntu-x86_64": "a14408bbef1c22c891c52dce971a58e7a6ea6f07200db47fc008ca5a48322d01"
             }
         },
         "prebuilt": {
