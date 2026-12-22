@@ -2,6 +2,8 @@ Stabile Stream-Quelle für OBS Studio
 
 Hält Bild und Ton von Netzwerk-Streams (SRT, RTMP, RIST, HLS) nach Verbindungsabbrüchen synchron.
 
+Diese Version ist für OBS Studio 32.2 und neuere 32.x-Versionen. Für OBS Studio 31 bitte die Plugin-Version 0.1.19 verwenden.
+
 Copyright (C) 2026 Glowfish GmbH & Co. KG
 https://www.glowfish.de
 

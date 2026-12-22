@@ -15,7 +15,7 @@
  */
 
 /*
- * Stable Stream Source: this file is the OBS Studio 31.0.4 media playback
+ * Stable Stream Source: this file is the OBS Studio 32.2.2 media playback
  * (shared/media-playback/media-playback/media.c) with changed timestamps for
  * network streams, see mp_media_frame_ts(), and video decoding in own threads
  * for network streams with hardware decoding, see pipe.c.

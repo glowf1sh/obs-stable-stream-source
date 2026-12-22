@@ -2,6 +2,8 @@ Stable Stream Source for OBS Studio
 
 Keeps audio and video of network streams (SRT, RTMP, RIST, HLS) in sync after connection drops.
 
+This version is for OBS Studio 32.2 and newer 32.x versions. For OBS Studio 31 use plugin version 0.1.19.
+
 Copyright (C) 2026 Glowfish GmbH & Co. KG
 https://www.glowfish.de
 

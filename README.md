@@ -4,7 +4,8 @@ An OBS Studio source for network streams (SRT, RTMP, RIST, UDP, HLS and anything
 
 *Deutsche Kurzfassung weiter unten.*
 
-> **Status:** stable release 0.1.19, tested on OBS Studio 31.0.4 (Windows). [Download](https://github.com/glowf1sh/obs-stable-stream-source/releases/latest)
+> **Status:** release 0.2.0 for **OBS Studio 32.2 and newer 32.x** (built against OBS 32.2.2). [Download](https://github.com/glowf1sh/obs-stable-stream-source/releases/latest)
+> Still on **OBS Studio 31**? Use [release 0.1.19](https://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.19), see [Compatibility](#compatibility).
 
 ## Why this plugin exists
 
@@ -30,7 +31,7 @@ From then on audio and video have two different reference points. The difference
 
 ## What this plugin does differently
 
-Stable Stream Source is the regular OBS Media Source, taken from OBS Studio 31.0.4, with one change in how network streams are timed:
+Stable Stream Source is the regular OBS Media Source, taken from OBS Studio 32.2.2 (0.1.x: 31.0.4), with one change in how network streams are timed:
 
 1. The source paces the stream as before. Each audio and video frame is handed to OBS when it is due.
 2. Instead of passing on the stream timestamps, the source gives every frame the time at which it is due on the computer clock. Audio and video use **the same pacing**, so their relative timing is taken from the stream and stays exactly as the sender produced it.
@@ -52,15 +53,24 @@ If your sender itself delivers audio and video with an offset (some cameras do),
 
 ## Compatibility
 
-- OBS Studio 31.x (built against 31.0.4) on Windows (x64), macOS and Linux.
-- Uses the FFmpeg libraries shipped with OBS, no extra installation needed.
+Pick the plugin version that matches your OBS Studio version:
+
+| Plugin version | For OBS Studio | Built against | Download |
+|---|---|---|---|
+| **0.2.x** (branch `main`) | **32.2 and newer 32.x** | OBS 32.2.2 | [latest release](https://github.com/glowf1sh/obs-stable-stream-source/releases/latest) |
+| **0.1.x** (branch [`release/obs-31`](https://github.com/glowf1sh/obs-stable-stream-source/tree/release/obs-31)) | **31.x** | OBS 31.0.4 | [0.1.19](https://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.19) |
+
+- Both versions do the same. Each one is built for one OBS Studio major version, because the plugin uses the FFmpeg libraries shipped with OBS, and OBS 32 ships newer ones (FFmpeg 8 instead of 7). A version made for the other OBS does not load: OBS writes *"Module ... not loaded"* to its log, and the source does not appear.
+- OBS Studio 32.0 and 32.1 are not supported by 0.2.x (OBS refuses plugins built against a newer OBS than itself). Please update OBS to 32.2 or use 0.1.x with OBS 31. OBS Studio 33 is not tested.
+- The Windows installer checks the OBS version in the selected folder and tells you if it does not match.
+- Windows (x64), macOS and Linux. No extra installation needed.
 - Works with any sender: smartphones, action cameras, hardware encoders and bonding solutions, as long as FFmpeg can open the stream.
 
 ## Installation
 
 **Windows:** download the installer (`obs-stable-stream-source-<version>-windows-x64-installer.exe`) from the [Releases](https://github.com/glowf1sh/obs-stable-stream-source/releases) page and run it. It finds your OBS Studio folder, asks you to close OBS if it is still running, and installs the plugin. Running a newer installer later offers to update or uninstall. The plugin can also be removed under *Settings → Apps*.
 
-**macOS and Linux:** download the package for your platform from the [Releases](https://github.com/glowf1sh/obs-stable-stream-source/releases) page and install it like any other OBS plugin.
+**macOS and Linux:** download the package for your platform from the [Releases](https://github.com/glowf1sh/obs-stable-stream-source/releases) page and install it like any other OBS plugin. On Linux with the official OBS Studio package from obsproject.com (installed under `/usr/local`), OBS does not look into the package folder `/usr/lib/x86_64-linux-gnu/obs-plugins`: copy `obs-stable-stream-source.so` to `~/.config/obs-studio/plugins/obs-stable-stream-source/bin/64bit/` and the contents of `/usr/share/obs/obs-plugins/obs-stable-stream-source/` to `~/.config/obs-studio/plugins/obs-stable-stream-source/data/`.
 
 Then add a source of type **Stable Stream Source** to your scene (in the German interface: *Stabile Stream-Quelle*). The version is shown at the bottom of the source properties.
 
@@ -108,11 +118,13 @@ GPL-2.0-or-later, see [LICENSE](LICENSE). Copyright © 2026 Glowfish GmbH & Co. 
 
 **Das Problem:** Reißt die Verbindung kurz ab, etwa durch ein Funkloch, einen Netzwechsel oder einen Anruf auf dem Handy, laufen in der normalen OBS-Medienquelle danach Bild und Ton oft um 0,2 bis 0,5 Sekunden auseinander. Das bleibt so, bis man die Quelle von Hand neu startet. Ursache: OBS richtet nach einem Zeitsprung im Stream den Ton neu an der aktuellen Uhrzeit aus, das Bild aber nicht.
 
-**Die Lösung:** Die Quelle ist die normale OBS-Medienquelle aus OBS 31.0.4 mit allen Funktionen, auch Hardwaredekodierung. Geändert ist nur die Zeitgebung bei Netzwerk-Streams: Jedes Bild und jeder Ton bekommt die Uhrzeit, zu der er fällig ist, und zwar über **eine gemeinsame Taktung** für beide. Springen die Zeitstempel im Stream, beginnt diese Taktung für Bild und Ton gleichzeitig neu. OBS bekommt nie einen Zeitsprung zu sehen, Bild und Ton bleiben zusammen. Die Quelle muss dafür nicht neu gestartet werden.
+**Die Lösung:** Die Quelle ist die normale OBS-Medienquelle aus OBS 32.2.2 (0.1.x: aus OBS 31.0.4) mit allen Funktionen, auch Hardwaredekodierung. Geändert ist nur die Zeitgebung bei Netzwerk-Streams: Jedes Bild und jeder Ton bekommt die Uhrzeit, zu der er fällig ist, und zwar über **eine gemeinsame Taktung** für beide. Springen die Zeitstempel im Stream, beginnt diese Taktung für Bild und Ton gleichzeitig neu. OBS bekommt nie einen Zeitsprung zu sehen, Bild und Ton bleiben zusammen. Die Quelle muss dafür nicht neu gestartet werden.
 
 **Hardwaredekodierung:** Bei Netzwerk-Streams mit Hardwaredekodierung dekodiert die Quelle das Bild in eigenen Abläufen mit einem kleinen Vorrat. Der Ton wartet nie auf die Grafikkarte, Bild und Ton bleiben auf derselben Taktung. Kurze Hänger der Grafikkarte erreichen das Bild nicht, dafür ist die Quelle 0,1 Sekunden später dran. Kommt die Grafikkarte dauerhaft nicht mit, startet im Hintergrund ein Software-Decoder und übernimmt ohne Lücke.
 
 Liefert schon der Sender Bild und Ton versetzt (manche Kameras tun das), steckt der Versatz im Stream selbst. Den gleicht man einmalig mit dem Audio-Versatz in den erweiterten Audioeigenschaften von OBS aus.
+
+**Welche Version?** Plugin **0.2.x** ist für **OBS Studio 32.2 und neuere 32.x**, Plugin **0.1.x** (zuletzt [0.1.19](https://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.19)) für **OBS Studio 31**. Eine Version für die jeweils andere OBS-Version lädt nicht, weil OBS 32 neuere FFmpeg-Bibliotheken mitbringt. OBS 32.0 und 32.1 werden von 0.2.x nicht unterstützt, OBS 33 ist nicht getestet.
 
 **Einrichtung:** Unter Windows den Installer von der [Releases-Seite](https://github.com/glowf1sh/obs-stable-stream-source/releases) ausführen, er findet den OBS-Ordner selbst und kann später auch aktualisieren oder deinstallieren. Dann in der Szene über **+** eine Quelle vom Typ **Stabile Stream-Quelle** hinzufügen (siehe Bild oben) und die Stream-Adresse eintragen. Bei SRT die Latenz in der Adresse angeben, zum Beispiel `&latency=1000000` für 1 Sekunde.
 

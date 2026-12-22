@@ -26,8 +26,23 @@ extern struct obs_source_info stable_stream_source_info;
 
 bool obs_module_load(void)
 {
+	/* This build is made for one OBS Studio major version (FFmpeg libraries
+	 * and libobs of that version). Refuse to load into an older OBS, which
+	 * does not check this itself before OBS 32. */
+	uint32_t obs_ver = obs_get_version();
+	if ((obs_ver >> 24) < LIBOBS_API_MAJOR_VER) {
+		obs_log(LOG_ERROR,
+			"plugin version %s is built for OBS Studio %d.%d, this is OBS Studio %s. "
+			"Not loaded, please install the plugin version made for OBS Studio %u.x",
+			PLUGIN_VERSION, LIBOBS_API_MAJOR_VER, LIBOBS_API_MINOR_VER, obs_get_version_string(),
+			obs_ver >> 24);
+		return false;
+	}
+
 	obs_register_source(&stable_stream_source_info);
-	obs_log(LOG_INFO, "plugin loaded successfully (version %s, built %s)", PLUGIN_VERSION, PLUGIN_BUILD_DATE);
+	obs_log(LOG_INFO, "plugin loaded successfully (version %s, built %s for OBS Studio %d.%d, running on %s)",
+		PLUGIN_VERSION, PLUGIN_BUILD_DATE, LIBOBS_API_MAJOR_VER, LIBOBS_API_MINOR_VER,
+		obs_get_version_string());
 	return true;
 }
 

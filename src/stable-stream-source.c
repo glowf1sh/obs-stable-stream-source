@@ -15,7 +15,7 @@
  */
 
 /*
- * Stable Stream Source: this file is the OBS Studio 31.0.4 media source
+ * Stable Stream Source: this file is the OBS Studio 32.2.2 media source
  * (plugins/obs-ffmpeg/obs-ffmpeg-source.c), registered under its own id.
  * Modified by Glowfish GmbH & Co. KG, 2026.
  */

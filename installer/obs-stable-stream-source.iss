@@ -7,6 +7,9 @@
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
+#ifndef ObsMajor
+  #define ObsMajor "32"
+#endif
 #ifndef SourceDir
   #define SourceDir "..\release\RelWithDebInfo"
 #endif
@@ -15,7 +18,7 @@
 AppId={{6F3A2C1E-8B4D-4E7A-9C25-5D1F0B8E3A47}
 AppName=Stable Stream Source for OBS Studio
 AppVersion={#AppVersion}
-AppVerName=Stable Stream Source {#AppVersion}
+AppVerName=Stable Stream Source {#AppVersion} for OBS Studio {#ObsMajor}
 AppPublisher=Glowfish GmbH & Co. KG
 AppPublisherURL=https://www.glowfish.de
 AppSupportURL=https://github.com/glowf1sh/obs-stable-stream-source
@@ -46,6 +49,8 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl"; InfoBeforeFile: "info
 [CustomMessages]
 en.NoObs=OBS Studio was not found in the selected folder. Please choose the OBS Studio installation folder (it contains bin\64bit\obs64.exe).
 de.NoObs=OBS Studio wurde im gewählten Ordner nicht gefunden. Bitte den Installationsordner von OBS Studio wählen (er enthält bin\64bit\obs64.exe).
+en.OldObs=This plugin version is made for OBS Studio %1.x, but OBS Studio %2 is installed in this folder. It would not load there.%n%nFor OBS Studio 31 please install plugin version 0.1.19:%nhttps://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.19
+de.OldObs=Diese Plugin-Version ist für OBS Studio %1.x, in diesem Ordner ist aber OBS Studio %2 installiert. Dort würde sie nicht laden.%n%nFür OBS Studio 31 bitte die Plugin-Version 0.1.19 installieren:%nhttps://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.19
 en.FoundTitle=Stable Stream Source is already installed
 en.FoundUpdate=Currently installed version: %1%nUpdate to version: %2
 en.FoundSame=Version %1 is already installed. There is nothing to update.
@@ -215,12 +220,39 @@ begin
   end;
 end;
 
+{ Major version of the OBS Studio in Dir (from obs64.exe), 0 if unknown. }
+function ObsMajorIn(Dir: String; var Version: String): Integer;
+var
+  P: Integer;
+begin
+  Result := 0;
+  if not GetVersionNumbersString(AddBackslash(Dir) + 'bin\64bit\obs64.exe', Version) then
+    exit;
+  P := Pos('.', Version);
+  if P > 0 then
+    Result := StrToIntDef(Copy(Version, 1, P - 1), 0);
+end;
+
 function NextButtonClick(CurPageID: Integer): Boolean;
+var
+  Version: String;
+  Major: Integer;
 begin
   Result := True;
-  if (CurPageID = wpSelectDir) and not FileExists(AddBackslash(WizardDirValue) + 'bin\64bit\obs64.exe') then
+  if CurPageID <> wpSelectDir then
+    exit;
+  if not FileExists(AddBackslash(WizardDirValue) + 'bin\64bit\obs64.exe') then
   begin
     MsgBox(CustomMessage('NoObs'), mbError, MB_OK);
+    Result := False;
+    exit;
+  end;
+  { The plugin uses the FFmpeg libraries of the OBS Studio version it is
+    built for and does not load into an older one. }
+  Major := ObsMajorIn(WizardDirValue, Version);
+  if (Major > 0) and (Major < {#ObsMajor}) then
+  begin
+    MsgBox(FmtMessage(CustomMessage('OldObs'), ['{#ObsMajor}', Version]), mbError, MB_OK);
     Result := False;
   end;
 end;
