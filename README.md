@@ -4,7 +4,7 @@ An OBS Studio source for network streams (SRT, RTMP, RIST, UDP, HLS and anything
 
 *Deutsche Kurzfassung weiter unten.*
 
-> **Status:** release 0.2.0 for **OBS Studio 32.2 and newer 32.x** (built against OBS 32.2.2). [Download](https://github.com/glowf1sh/obs-stable-stream-source/releases/latest)
+> **Status:** release 0.2.1 for **OBS Studio 32.2 and newer 32.x** (built against OBS 32.2.2). [Download](https://github.com/glowf1sh/obs-stable-stream-source/releases/latest)
 > Still on **OBS Studio 31**? Use [release 0.1.19](https://github.com/glowf1sh/obs-stable-stream-source/releases/tag/0.1.19), see [Compatibility](#compatibility).
 
 ## Why this plugin exists
@@ -63,7 +63,7 @@ Pick the plugin version that matches your OBS Studio version:
 - Both versions do the same. Each one is built for one OBS Studio major version, because the plugin uses the FFmpeg libraries shipped with OBS, and OBS 32 ships newer ones (FFmpeg 8 instead of 7). A version made for the other OBS does not load: OBS writes *"Module ... not loaded"* to its log, and the source does not appear.
 - OBS Studio 32.0 and 32.1 are not supported by 0.2.x (OBS refuses plugins built against a newer OBS than itself). Please update OBS to 32.2 or use 0.1.x with OBS 31. OBS Studio 33 is not tested.
 - The Windows installer checks the OBS version in the selected folder and tells you if it does not match.
-- Windows (x64) and Linux (Ubuntu 24.04). No extra installation needed. 0.2.0 has no macOS package yet, macOS users stay on 0.1.19 with OBS 31 for now.
+- Windows (x64), macOS (universal package for Apple Silicon and Intel) and Linux (Ubuntu 24.04). No extra installation needed. The macOS package is not signed by Apple: if macOS blocks it, open it via right click → Open, or allow it under System Settings → Privacy & Security.
 - Works with any sender: smartphones, action cameras, hardware encoders and bonding solutions, as long as FFmpeg can open the stream.
 
 ## Installation

@@ -36,7 +36,7 @@
     },
     "name": "obs-stable-stream-source",
     "displayName": "Stable Stream Source",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "author": "Glowfish GmbH & Co. KG",
     "website": "https://github.com/glowf1sh/obs-stable-stream-source",
     "email": "support@glowfish.de"
